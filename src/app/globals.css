@@ -1,0 +1,148 @@
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  @keyframes highlight {
+    0% {
+      background-color: transparent;
+    }
+    100% {
+      background-color: rgb(251, 192, 45);
+    }
+  }
+  
+  .step {
+    transition: background-color 0.3s ease;
+  }
+  
+  .highlighted {
+    background-color: rgb(251, 192, 45) !important;
+    animation: highlight 1.7s forwards;
+  }
+  
+  .line {
+    width: 40px;
+    height: 2px;
+    background-color:  #D8D8D8 ;
+    margin: 0 5px;
+    transition: background-color 0.6s ease;
+  }
+  
+  .line-highlighted {
+    background-color: rgb(251, 192, 45);
+  }
+  
+  ::-webkit-scrollbar{
+    width: 0.3rem;
+  }
+  
+  ::-webkit-scrollbar-track{
+    background-color: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb{
+    /* width: .5rem; */
+    background-color: rgb(251, 192, 45);
+  }
+
+  :root {
+    --Color: #FBC02D;
+  }
+  .custom-card {
+    position: relative;
+    border-radius: 6px 6px 70px 6px; /* Soft rounded corner on the right side */
+    clip-path: path("M 0 0 H calc(100% - 30px) Q 100% 0, 100% 30px T 100% calc(100% - 30px) Q 100% 100%, calc(100% - 30px) 100% H 0 Z"); /* Smooth rounded curve */
+ /* Subtle gray border for a clean look */
+    background-color: white;
+    padding-right: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+    overflow: hidden;
+  }
+  
+  .custom-card {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.10); /* Reduced shadow on all sides */
+  }
+  
+  
+  
+  .custom-card img {
+    z-index: 2;
+    margin-left: 15px; /* Increased margin for better spacing */
+    transition: transform 0.3s ease; /* Smooth hover effect on image */
+    height: 50px;
+    border-radius: 10px;
+  }
+  
+  .custom-card img {
+    transform: scale(1.1); /* Slight zoom on hover */
+  }
+  
+  .custom-card p {
+    z-index: 2;
+    /* margin-left: auto; */
+    margin-left: 19px;
+    color: #1f2937; /* Darker text color for better readability */
+    font-weight: 600; /* Slightly bolder text for emphasis */
+    font-size: 1.1rem;
+    transition: color 0.3s ease; /* Smooth hover effect on text */
+  }
+  
+  .custom-card:hover p {
+    color: #111827; /* Darker text color on hover */
+  }
+  
+  
+  
+  @import 'swiper/css';
+@import 'swiper/css/pagination';
+
+.mySwiper {
+  @apply w-full h-auto py-20 ; /* Adjust as necessary to accommodate pagination bullets */
+}
+
+.swiper-pagination {
+  @apply absolute bottom-0 top-0 left-0;
+}
+
+.swiper-pagination-bullet {
+  @apply bg-blue-500 opacity-100;
+}
+
+.swiper-pagination-bullet-active {
+  @apply bg-yellow-500;
+}
+
+.swiper-slide {
+  @apply flex justify-center items-center;
+}
+
+.swiper-pagination-custom-bullet {
+  @apply bg-yellow-500 rounded-full text-white w-6 h-6 flex items-center justify-center mx-1 text-xs;
+}
+
+.swiper-pagination-custom-bullet.swiper-pagination-bullet-active {
+  @apply bg-blue-500;
+}
+/* global.css or relevant CSS file */
+.custom-placeholder::placeholder {
+  color: black;
+}
+
+@media (min-width: 375px) {
+  .custom-placeholder::placeholder {
+    font-size: 0.875rem; /* sm:text-sm */
+  }
+}
+
+@media (min-width: 320px) {
+  .custom-placeholder::placeholder {
+    font-size: 0.875rem; /* sm:text-sm */
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-placeholder::placeholder {
+    font-size: 1rem; /* md:text-base */
+  }
+}
